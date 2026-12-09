@@ -1,0 +1,5 @@
+name = "rolldown"
+title = "Rolldown"
+protocol = 1
+command = ["node", "dist/plugin.js"]
+generators = "generators"

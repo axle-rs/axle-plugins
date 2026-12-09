@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.axle/
+plugins/*/LICENSE.md
+*.tgz
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

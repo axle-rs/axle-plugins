@@ -1,0 +1,43 @@
+{
+    "name": "@axle-rs/plugin-rolldown",
+    "version": "1.0.0",
+    "description": "Axle plugin for Rolldown: adds a build task to packages with a Rolldown config, and a generator that sets Rolldown up",
+    "keywords": [
+        "axle",
+        "axle-plugin",
+        "rolldown"
+    ],
+    "homepage": "https://github.com/axle-rs/axle-plugins/tree/main/plugins/rolldown#readme",
+    "bugs": "https://github.com/axle-rs/axle-plugins/issues",
+    "license": "MIT OR Apache-2.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/axle-rs/axle-plugins",
+        "directory": "plugins/rolldown"
+    },
+    "files": [
+        "axle-plugin.toml",
+        "dist",
+        "generators"
+    ],
+    "type": "module",
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "esbuild src/main.ts --bundle --platform=node --format=esm --outfile=dist/plugin.js",
+        "typecheck": "tsc -p . --noEmit",
+        "test": "vitest run",
+        "prepack": "pnpm build && node ../../scripts/licenses.ts ."
+    },
+    "devDependencies": {
+        "@axle-rs/plugin": "catalog:",
+        "@types/node": "catalog:",
+        "esbuild": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "engines": {
+        "node": ">=22.18"
+    }
+}

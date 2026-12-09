@@ -1,0 +1,5 @@
+name = "detox"
+title = "Detox"
+protocol = 1
+command = ["node", "dist/plugin.js"]
+generators = "generators"

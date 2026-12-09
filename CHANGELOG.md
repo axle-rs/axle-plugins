@@ -1,0 +1,21 @@
+# Changelog
+
+Every plugin here has the same version as [Axle](https://github.com/axle-rs/axle) and is released with it, newest first.
+
+## 1.0.0
+
+Released with [Axle 1.0.0](https://github.com/axle-rs/axle/releases/tag/v1.0.0).
+
+- **Rolldown:** `rolldown:setup` builds from the package's own entry when it has no `src/index.ts`, such as `app.js` in an Express app, found from its `main` field or its first index or app file.
+
+## 0.2.0
+
+Released with [Axle 0.2.0](https://github.com/axle-rs/axle/releases/tag/v0.2.0).
+
+- **Detox:** `detox:setup` sets Detox up in a React Native or Expo app for iOS or Android: a `.detoxrc.json` with one configuration, a Jest config, a first test, the `build-e2e` and `e2e` scripts and what they need. For an Expo app, the build runs `expo prebuild` first.
+- **Rolldown:** `rolldown:setup` sets Rolldown up in a package: a `rolldown.config.ts`, a `build` script and Rolldown.
+- **Generators:** both plugins need Node.js 22.18 or later, for their generators in TypeScript.
+
+## 0.1.1
+
+The first version, with the [Detox](plugins/detox) and [Rolldown](plugins/rolldown) plugins.

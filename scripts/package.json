@@ -1,0 +1,15 @@
+{
+    "name": "axle-plugins-scripts",
+    "private": true,
+    "description": "The scripts behind pnpm check, versioning and packaging the plugins",
+    "type": "module",
+    "scripts": {
+        "test": "vitest run",
+        "typecheck": "tsc -p . --noEmit"
+    },
+    "devDependencies": {
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

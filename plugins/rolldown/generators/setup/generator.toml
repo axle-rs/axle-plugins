@@ -1,0 +1,30 @@
+description = "Sets Rolldown up in a package: its config, a build script and what it needs"
+destination = "{{ folder(package) }}"
+conflicts = [
+    "rolldown.config.ts",
+    "rolldown.config.mts",
+    "rolldown.config.cts",
+    "rolldown.config.js",
+    "rolldown.config.mjs",
+    "rolldown.config.cjs",
+    "tsdown.config.ts",
+    "tsdown.config.mts",
+    "tsdown.config.js",
+    "tsdown.config.mjs",
+]
+
+[variables.package]
+prompt = "Which package"
+choices = "packages"
+
+[variables.format]
+prompt = "The format it builds"
+choices = ["esm", "cjs"]
+titles = { esm = "ES modules", cjs = "CommonJS" }
+default = "esm"
+
+[variables.input]
+prompt = "The entry file"
+help = "The file Rolldown starts from, in the package's folder. When the package has no src/index.ts, its main file or first index or app file is used instead."
+default = "src/index.ts"
+advanced = true

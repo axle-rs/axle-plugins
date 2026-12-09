@@ -1,0 +1,9 @@
+#:schema ./node_modules/@axle-rs/axle/axle.schema.json
+
+[tasks.test]
+env = ["AXLE_BINARY"]
+
+[release]
+mode = "fixed"
+changelog = false
+hosting = "github"

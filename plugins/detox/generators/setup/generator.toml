@@ -1,0 +1,42 @@
+description = "Sets Detox up in a React Native app: its config, a first test, scripts and what it needs"
+destination = "{{ folder(app) }}"
+conflicts = [
+    ".detoxrc",
+    ".detoxrc.js",
+    ".detoxrc.cjs",
+    ".detoxrc.json",
+    "detox.config.js",
+    "detox.config.cjs",
+    "detox.config.json",
+]
+
+[variables.app]
+prompt = "Which app"
+help = "The React Native or Expo app to test."
+choices = "packages"
+
+[variables.platform]
+prompt = "The platform it tests on"
+choices = ["ios", "android"]
+titles = { ios = "iOS", android = "Android" }
+default = "ios"
+
+[variables.scheme]
+prompt = "The app's Xcode scheme"
+help = "The workspace and scheme in its ios folder, such as mobile for ios/mobile.xcworkspace. Left empty, it's the app's package name without its scope."
+default = ""
+advanced = true
+when = { platform = "ios" }
+
+[variables.simulator]
+prompt = "The simulator"
+help = "The iOS simulator the tests run on, as xcrun simctl list devices lists it."
+default = "iPhone 17"
+advanced = true
+when = { platform = "ios" }
+
+[variables.emulator]
+prompt = "The emulator"
+help = "The Android emulator the tests run on, as emulator -list-avds lists it."
+default = "Pixel_9"
+when = { platform = "android" }
