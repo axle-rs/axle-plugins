@@ -40,7 +40,7 @@ A package's own script wins. When its `package.json` has a `build` script that r
 axle generate rolldown:setup --set package=@acme/utils
 ```
 
-It writes a `rolldown.config.ts` that bundles `input`, `src/index.ts` unless you give another, into `dist` as `format`, `esm` or `cjs`, ignores `dist/`, and adds a `build` script and Rolldown to the package's `package.json`, keeping what's there. It stops without writing anything when the package already has a Rolldown or tsdown config. Like every generator in TypeScript, it needs Node.js 22.18 or later.
+It writes a `rolldown.config.ts` that bundles `input`, `src/index.ts` unless you give another, into `dist` as `format`, `esm` or `cjs`, ignores `dist/`, and adds a `build` script and Rolldown to the package's `package.json`, keeping what's there. A package that already has a `build` script, such as `tsc`, keeps it, and the generator says so; change it to `rolldown -c` to build with Rolldown. It stops without writing anything when the package already has a Rolldown or tsdown config. Like every generator in TypeScript, it needs Node.js 22.18 or later.
 
 ## Settings
 

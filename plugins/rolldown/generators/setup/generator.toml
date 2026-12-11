@@ -1,5 +1,8 @@
 description = "Sets Rolldown up in a package: its config, a build script and what it needs"
 destination = "{{ folder(package) }}"
+next = [
+    "A build script the package already had is kept; change it to rolldown -c to build with Rolldown.",
+]
 conflicts = [
     "rolldown.config.ts",
     "rolldown.config.mts",
