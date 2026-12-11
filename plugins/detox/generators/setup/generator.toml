@@ -19,7 +19,8 @@ choices = "packages"
 prompt = "The platform it tests on"
 choices = ["ios", "android"]
 titles = { ios = "iOS", android = "Android" }
-default = "ios"
+help = "iOS builds only on macOS."
+default = "android"
 
 [variables.scheme]
 prompt = "The app's Xcode scheme"

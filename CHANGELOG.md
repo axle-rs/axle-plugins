@@ -6,6 +6,7 @@ Every plugin here has the same version as [Axle](https://github.com/axle-rs/axle
 
 Released with [Axle 1.1.0](https://github.com/axle-rs/axle/releases/tag/v1.1.0).
 
+- **Detox:** `detox:setup` tests on Android unless you choose iOS, since iOS builds only on macOS.
 - **Settings:** both plugins list their settings in `axle-plugin.toml`, so Axle 1.1 warns about a misspelled one.
 
 ## 1.0.0

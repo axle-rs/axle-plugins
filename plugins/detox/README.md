@@ -41,7 +41,7 @@ An app's own script wins. When its `package.json` has a `build-e2e` or `e2e` scr
 axle generate detox:setup --set app=mobile --set platform=ios
 ```
 
-It writes a `.detoxrc.json` with one configuration for `platform`, so `detox build` and `detox test` need no `-c`, a Jest config and a first test in `e2e`, ignores `artifacts/`, and adds the `build-e2e` and `e2e` scripts, Detox and Jest to the app's `package.json`, keeping what's there. It stops without writing anything when the app already has a Detox config. Like every generator in TypeScript, it needs Node.js 22.18 or later.
+`platform` is `android`, the default, or `ios`, which builds only on macOS. It writes a `.detoxrc.json` with one configuration for `platform`, so `detox build` and `detox test` need no `-c`, a Jest config and a first test in `e2e`, ignores `artifacts/`, and adds the `build-e2e` and `e2e` scripts, Detox and Jest to the app's `package.json`, keeping what's there. It stops without writing anything when the app already has a Detox config. With pnpm, Axle allows and runs Detox's build script when it installs, since Detox needs it. Like every generator in TypeScript, it needs Node.js 22.18 or later.
 
 | Platform  | Configuration       | Built with                                                                            | Runs on                                            |
 | --------- | ------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
