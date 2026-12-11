@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 import { start } from '@axle-rs/plugin/testing'
 import { describe, expect, it } from 'vitest'
 
@@ -67,6 +69,11 @@ describe('the Detox plugin', () => {
                 settings: { cache: true, env: ['DETOX_*'], outputs: ['artifacts/**'] },
             },
         ])
+    })
+
+    it('lists every setting it reads in axle-plugin.toml', () => {
+        const manifest = readFileSync(new URL('../axle-plugin.toml', import.meta.url), 'utf8')
+        expect(manifest).toContain('settings = ["build", "test", "cache"]')
     })
 
     it('refuses a cache setting that is not true or false', async () => {
