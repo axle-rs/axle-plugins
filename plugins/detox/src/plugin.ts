@@ -1,27 +1,22 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { definePlugin, type TaskSettings } from '@axle-rs/plugin'
-import { findConfig, PACKAGE_FILES, taskName, toolTask } from '@axle-rs/plugin/javascript'
+import {
+    findConfig,
+    PACKAGE_FILES,
+    packageJson,
+    taskName,
+    toolTask,
+} from '@axle-rs/plugin/javascript'
 
 const EXTENSIONS = ['js', 'cjs', 'json']
-
-function inManifest(root: string, folder: string) {
-    try {
-        const manifest: unknown = JSON.parse(
-            readFileSync(join(root, folder, 'package.json'), 'utf8'),
-        )
-        return typeof manifest === 'object' && manifest !== null && 'detox' in manifest
-    } catch {
-        return false
-    }
-}
 
 const configured = (root: string, folder: string) =>
     findConfig(root, folder, '.detoxrc', EXTENSIONS) !== undefined ||
     findConfig(root, folder, 'detox.config', EXTENSIONS) !== undefined ||
     existsSync(join(root, folder, '.detoxrc')) ||
-    inManifest(root, folder)
+    packageJson(root, folder)?.['detox'] !== undefined
 
 export default definePlugin({
     watch: ['**/.detoxrc', '**/.detoxrc.*', '**/detox.config.*', ...PACKAGE_FILES],
