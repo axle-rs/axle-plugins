@@ -24,7 +24,7 @@ export default defineConfig({
 `)
         expect(files['.gitignore']).toBe('dist/\n')
         expect(files['package.json']).toEqual({
-            json: { scripts: { build: 'rolldown -c' }, devDependencies: { rolldown: '^1.4.0' } },
+            json: { scripts: { build: 'rolldown -c' }, devDependencies: { rolldown: '^1.5.0' } },
         })
     })
 

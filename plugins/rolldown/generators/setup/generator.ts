@@ -63,7 +63,7 @@ export default defineConfig({
         'package.json': {
             json: {
                 scripts: { build: 'rolldown -c' },
-                devDependencies: { rolldown: '^1.4.0' },
+                devDependencies: { rolldown: '^1.5.0' },
             },
         },
     }
