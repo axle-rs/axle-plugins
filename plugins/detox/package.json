@@ -26,9 +26,9 @@
     },
     "scripts": {
         "build": "esbuild src/main.ts --bundle --platform=node --format=esm --outfile=dist/plugin.js",
-        "typecheck": "tsc -p . --noEmit",
+        "prepack": "pnpm build && node ../../scripts/licenses.ts .",
         "test": "vitest run",
-        "prepack": "pnpm build && node ../../scripts/licenses.ts ."
+        "typecheck": "tsc -p . --noEmit"
     },
     "devDependencies": {
         "@axle-rs/plugin": "catalog:",

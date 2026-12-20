@@ -1,9 +1,6 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-
 import { describe, expect, it } from 'vitest'
 
+import { folder } from '../../../testing.ts'
 import generate from '../generators/setup/generator.ts'
 
 describe('rolldown:setup', () => {
@@ -34,11 +31,11 @@ export default defineConfig({
         [{ 'package.json': '{ "main": "dist/index.js" }', 'src/main.ts': '' }, 'src/main.ts'],
         [{ 'package.json': '{}' }, 'src/index.ts'],
     ])('finds the entry of a package that has no src/index.ts: %j', (files, expected) => {
-        const root = mkdtempSync(join(tmpdir(), 'rolldown-'))
-        for (const [path, contents] of Object.entries(files)) {
-            mkdirSync(join(root, 'packages/api', path, '..'), { recursive: true })
-            writeFileSync(join(root, 'packages/api', path), contents)
-        }
+        const root = folder(
+            Object.fromEntries(
+                Object.entries(files).map(([path, contents]) => [`packages/api/${path}`, contents]),
+            ),
+        )
         const config = generate({
             variables: { package: 'api', format: 'esm', input: 'src/index.ts' },
             projects: [{ name: 'api', path: 'packages/api', dependencies: [], type: 'module' }],
