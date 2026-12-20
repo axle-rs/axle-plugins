@@ -63,7 +63,7 @@ export default function generate({
         '.detoxrc.json': `${JSON.stringify(config, null, 4)}\n`,
         'e2e/jest.config.cjs': `module.exports = {
     rootDir: '..',
-    testMatch: ['<rootDir>/e2e/**/*.test.cjs'],
+    testMatch: ['<rootDir>/e2e/**/*.e2e.cjs'],
     testTimeout: 120000,
     maxWorkers: 1,
     globalSetup: 'detox/runners/jest/globalSetup',
@@ -73,7 +73,7 @@ export default function generate({
     verbose: true,
 }
 `,
-        'e2e/app.test.cjs': `const { describe, it } = require('@jest/globals')
+        'e2e/app.e2e.cjs': `const { describe, it } = require('@jest/globals')
 const { device } = require('detox')
 
 describe('the app', () => {

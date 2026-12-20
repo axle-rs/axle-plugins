@@ -66,10 +66,11 @@ describe('detox:setup', () => {
         expect(Object.keys(files).toSorted()).toEqual([
             '.detoxrc.json',
             '.gitignore',
-            'e2e/app.test.cjs',
+            'e2e/app.e2e.cjs',
             'e2e/jest.config.cjs',
             'package.json',
         ])
+        expect(files['e2e/jest.config.cjs']).toContain("testMatch: ['<rootDir>/e2e/**/*.e2e.cjs']")
         expect(files['package.json']).toEqual({
             json: {
                 scripts: { 'build-e2e': 'detox build', e2e: 'detox test' },
