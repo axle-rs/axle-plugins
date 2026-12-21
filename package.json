@@ -14,14 +14,14 @@
     "devDependencies": {
         "@axle-rs/axle": "1.0.0",
         "@types/node": "catalog:",
-        "oxfmt": "0.82.0",
-        "oxlint": "1.97.0",
-        "oxlint-tsgolint": "7.0.2009",
+        "oxfmt": "0.83.0",
+        "oxlint": "1.98.0",
+        "oxlint-tsgolint": "7.1.2000",
         "typescript": "catalog:",
         "vitest": "catalog:"
     },
     "engines": {
         "node": ">=26"
     },
-    "packageManager": "pnpm@12.29.0"
+    "packageManager": "pnpm@12.30.1"
 }
