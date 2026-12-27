@@ -34,3 +34,12 @@ jobs:
               if: matrix.os == 'ubuntu-latest'
             - run: pnpm test
             - run: pnpm build
+
+    passed:
+        name: CI passed
+        if: always()
+        needs: [test]
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false
