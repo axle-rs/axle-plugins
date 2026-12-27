@@ -8,8 +8,6 @@
 
 <p align="center">
     <a href="https://github.com/axle-rs/axle-plugins/actions/workflows/ci.yml"><img src="https://github.com/axle-rs/axle-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <a href="https://www.npmjs.com/package/@axle-rs/plugin-detox"><img src="https://img.shields.io/npm/v/@axle-rs/plugin-detox?label=detox" alt="Detox plugin on npm"></a>
-    <a href="https://www.npmjs.com/package/@axle-rs/plugin-rolldown"><img src="https://img.shields.io/npm/v/@axle-rs/plugin-rolldown?label=rolldown" alt="Rolldown plugin on npm"></a>
     <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License"></a>
 </p>
 
