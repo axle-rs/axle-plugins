@@ -63,6 +63,10 @@ git push --follow-tags
 
 `set` writes the version into each plugin's `package.json` and README and into both dependencies, and adds a `CHANGELOG.md` section that points to Axle's release; add what changed in the plugins to it. Pushing the tag runs the release workflow, which tests the plugins and runs `axle release publish`: it publishes each plugin to npm with provenance and creates the GitHub release, with the version's section of `CHANGELOG.md` as its notes. Its job runs in the `release` environment, whose `NPM_TOKEN` secret can publish the `@axle-rs` packages. The workflow can also be run by hand on a tag, to publish what an earlier run couldn't.
 
+## Contributing
+
+[Axle's contributing guide](https://github.com/axle-rs/axle/blob/main/CONTRIBUTING.md) applies here too. Please report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
-Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option.
+The plugins are licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option.
