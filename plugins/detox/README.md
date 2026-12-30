@@ -41,12 +41,12 @@ An app's own script wins. When its `package.json` has a `build-e2e` or `e2e` scr
 axle generate detox:setup --set app=mobile --set platform=ios
 ```
 
-`platform` is `android`, the default, or `ios`, which builds only on macOS. It writes a `.detoxrc.json` with one configuration for `platform`, so `detox build` and `detox test` need no `-c`, a Jest config and a first test in `e2e`, named `app.e2e.cjs` so the app's own Jest tests don't pick it up, ignores `artifacts/`, and adds the `build-e2e` and `e2e` scripts, Detox and Jest to the app's `package.json`, keeping what's there. It stops without writing anything when the app already has a Detox config. With pnpm, Axle allows and runs Detox's build script when it installs, since Detox needs it. Like every generator in TypeScript, it needs Node.js 22.18 or later.
+`platform` is `android`, the default, or `ios`, which builds only on macOS. It writes a `.detoxrc.json`, or for Android a `.detoxrc.cjs` that picks the Gradle wrapper for Windows or the other systems, with one configuration for `platform`, so `detox build` and `detox test` need no `-c`, a Jest config and a first test in `e2e`, named `app.e2e.cjs` so the app's own Jest tests don't pick it up, ignores `artifacts/`, and adds the `build-e2e` and `e2e` scripts, Detox and Jest to the app's `package.json`, keeping what's there. It stops without writing anything when the app already has a Detox config. With pnpm, Axle allows and runs Detox's build script when it installs, since Detox needs it. Like every generator in TypeScript, it needs Node.js 22.18 or later.
 
-| Platform  | Configuration       | Built with                                                                            | Runs on                                            |
-| --------- | ------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `ios`     | `ios.sim.debug`     | `xcodebuild` from `ios/<scheme>.xcworkspace`, the app's name unless you give `scheme` | the simulator, `iPhone 17` unless you give another |
-| `android` | `android.emu.debug` | `./gradlew assembleDebug assembleAndroidTest` in `android`                            | the Android emulator you name                      |
+| Platform  | Configuration       | Built with                                                                               | Runs on                                            |
+| --------- | ------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `ios`     | `ios.sim.debug`     | `xcodebuild` from `ios/<scheme>.xcworkspace`, the app's name unless you give `scheme`    | the simulator, `iPhone 17` unless you give another |
+| `android` | `android.emu.debug` | `./gradlew assembleDebug assembleAndroidTest`, or `gradlew.bat` on Windows, in `android` | the Android emulator you name                      |
 
 For an Expo app, the build starts with `expo prebuild`, which makes the `ios` or `android` folder. Debug builds load the app's JavaScript from Metro, so start it with the app's `start` script before the tests. On Android, Detox also needs its test code in the `android` folder, which the generator can't write: follow Detox's [Android setup](https://wix.github.io/Detox/docs/introduction/project-setup).
 

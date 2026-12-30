@@ -1,3 +1,5 @@
+import { runInNewContext } from 'node:vm'
+
 import { describe, expect, it } from 'vitest'
 
 import generate from '../generators/setup/generator.ts'
@@ -20,12 +22,19 @@ const input = (
     axleVersion: '1.0.0',
 })
 
-const config = (files: ReturnType<typeof generate>) =>
-    JSON.parse(files['.detoxrc.json'] as string) as {
-        apps: Record<string, { build: string; binaryPath: string }>
-        devices: Record<string, { device: Record<string, string> }>
-        configurations: Record<string, unknown>
-    }
+interface Config {
+    apps: Record<string, { build: string; binaryPath: string }>
+    devices: Record<string, { device: Record<string, string> }>
+    configurations: Record<string, unknown>
+}
+
+const config = (files: ReturnType<typeof generate>, platform = 'linux') => {
+    const script = files['.detoxrc.cjs']
+    if (typeof script !== 'string') return JSON.parse(files['.detoxrc.json'] as string) as Config
+    const module = { exports: {} }
+    runInNewContext(script, { module, process: { platform } })
+    return module.exports as Config
+}
 
 describe('detox:setup', () => {
     it('builds an iOS app from its scheme, named after the package by default', () => {
@@ -50,6 +59,15 @@ describe('detox:setup', () => {
             'cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug',
         )
         expect(devices['emulator']?.device).toEqual({ avdName: 'Pixel_9' })
+    })
+
+    it('runs the Gradle wrapper that the system has', () => {
+        const files = generate(input('android'))
+        expect(files).not.toHaveProperty(['.detoxrc.json'])
+        const build = (platform: string) => config(files, platform).apps['android.debug']?.build
+        const rest = 'assembleDebug assembleAndroidTest -DtestBuildType=debug'
+        expect(build('win32')).toBe(`cd android && gradlew.bat ${rest}`)
+        expect(build('darwin')).toBe(`cd android && ./gradlew ${rest}`)
     })
 
     it('makes the native project first for an Expo app', () => {

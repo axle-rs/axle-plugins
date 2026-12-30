@@ -8,6 +8,7 @@ Released with [Axle 1.1.0](https://github.com/axle-rs/axle/releases/tag/v1.1.0).
 
 - **Detox:** `detox:setup` tests on Android unless you choose iOS, since iOS builds only on macOS.
 - **Detox:** `detox:setup` names its first test `e2e/app.e2e.cjs`, so the app's own Jest tests no longer pick it up and fail.
+- **Detox:** `detox:setup` for Android writes a `.detoxrc.cjs` that runs `gradlew.bat` on Windows and `./gradlew` elsewhere, so the build works on every system.
 - **Rolldown:** `rolldown:setup` says that a `build` script the package already had is kept, so it's clear Rolldown doesn't build yet.
 - **Settings:** both plugins list their settings in `axle-plugin.toml`, so Axle 1.1 warns about a misspelled one.
 

@@ -32,7 +32,7 @@ function android(emulator: string, prebuild: string) {
             'android.debug': {
                 type: 'android.apk',
                 binaryPath: 'android/app/build/outputs/apk/debug/app-debug.apk',
-                build: `${prebuild}cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug`,
+                build: `${prebuild}cd android && \${gradlew} assembleDebug assembleAndroidTest -DtestBuildType=debug`,
                 reversePorts: [8081],
             },
         },
@@ -40,6 +40,12 @@ function android(emulator: string, prebuild: string) {
         configurations: { 'android.emu.debug': { device: 'emulator', app: 'android.debug' } },
     }
 }
+
+const forAndroid = (config: string) =>
+    `const gradlew = process.platform === 'win32' ? 'gradlew.bat' : './gradlew'
+
+module.exports = ${config.replace(/"build": "(.*)"/u, (_, command: string) => `"build": \`${command}\``)}
+`
 
 export default function generate({
     variables,
@@ -59,8 +65,11 @@ export default function generate({
         },
         ...target,
     }
+    const written = JSON.stringify(config, null, 4)
     return {
-        '.detoxrc.json': `${JSON.stringify(config, null, 4)}\n`,
+        ...(platform === 'android'
+            ? { '.detoxrc.cjs': forAndroid(written) }
+            : { '.detoxrc.json': `${written}\n` }),
         'e2e/jest.config.cjs': `module.exports = {
     rootDir: '..',
     testMatch: ['<rootDir>/e2e/**/*.e2e.cjs'],
