@@ -1,25 +1,16 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { folder } from '../../testing.ts'
 import { differences, set } from '../version.ts'
 
 const README = (version: string) =>
     `[plugins.demo]\nsource = "npm:@axle-rs/plugin-demo@${version}"\n`
 
-function repository(files: Record<string, string>) {
-    const root = mkdtempSync(join(tmpdir(), 'axle-plugins-version-'))
-    for (const [path, text] of Object.entries(files)) {
-        mkdirSync(dirname(join(root, path)), { recursive: true })
-        writeFileSync(join(root, path), text)
-    }
-    return root
-}
-
 const at = (version: string, plugin = version) =>
-    repository({
+    folder({
         'package.json': JSON.stringify({ devDependencies: { '@axle-rs/axle': version } }),
         'pnpm-workspace.yaml': `catalog:\n    '@axle-rs/plugin': ${version}\n`,
         'CHANGELOG.md': `# Changelog\n\n## ${version}\n\nThe first version.\n`,

@@ -10,7 +10,7 @@ interface Manifest {
     devDependencies?: Record<string, string>
 }
 
-export type Found = [where: string, version: string | undefined]
+type Found = [where: string, version: string | undefined]
 
 const files = (root: string) => {
     const read = (name: string) => readFileSync(join(root, name), 'utf8')

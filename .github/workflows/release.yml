@@ -8,6 +8,10 @@ on:
 permissions:
     contents: read
 
+concurrency:
+    group: release
+    cancel-in-progress: false
+
 jobs:
     publish:
         name: npm and GitHub release

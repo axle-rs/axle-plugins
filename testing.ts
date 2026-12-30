@@ -1,8 +1,10 @@
 import { execSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
+
+import { onTestFinished } from 'vitest'
 
 const launcher = createRequire(import.meta.url).resolve('@axle-rs/axle/bin/axle.js')
 
@@ -38,6 +40,7 @@ export function write(root: string, files: Files): void {
 
 export function folder(files: Files): string {
     const root = mkdtempSync(join(tmpdir(), 'axle-plugin-'))
+    onTestFinished(() => rmSync(root, { recursive: true, force: true, maxRetries: 5 }))
     write(root, files)
     return root
 }
