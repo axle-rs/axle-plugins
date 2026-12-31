@@ -12,8 +12,10 @@ conflicts = [
     "rolldown.config.cjs",
     "tsdown.config.ts",
     "tsdown.config.mts",
+    "tsdown.config.cts",
     "tsdown.config.js",
     "tsdown.config.mjs",
+    "tsdown.config.cjs",
 ]
 
 [variables.package]

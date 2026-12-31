@@ -36,10 +36,16 @@ describe('the Rolldown plugin', () => {
 
     it.each([
         ["export default { input: 'src/index.ts' }", ['dist/**']],
-        ["export default { output: { file: 'out/index.js' } }", ['out/index.js']],
+        ["export default { output: { file: 'out/index.js' } }", undefined],
+        ["export default { output: { file: 'out/index.js', sourcemap: true } }", undefined],
+        ["export default { plugins: [types({ dir: 'types' })] }", undefined],
+        [
+            "export default { output: { dir: 'lib' }, plugins: [types({ file: 'x.d.ts' })] }",
+            undefined,
+        ],
         [
             "export default [{ output: { dir: 'esm' } }, { output: { file: 'cjs/index.cjs' } }]",
-            ['esm/**', 'cjs/index.cjs'],
+            undefined,
         ],
         ["export default [{ output: { dir: 'esm' } }, { output: { dir: 'cjs' } }]", undefined],
         ['export default { output: { dir: here } }', undefined],

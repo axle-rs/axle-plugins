@@ -27,7 +27,8 @@ const ENTRIES = [
 const main = (folder: string): string | undefined => {
     const manifest = join(folder, 'package.json')
     if (!existsSync(manifest)) return undefined
-    const { main: path } = JSON.parse(readFileSync(manifest, 'utf8')) as { main?: unknown }
+    const text = readFileSync(manifest, 'utf8').replace(/^\uFEFF/, '')
+    const { main: path } = JSON.parse(text) as { main?: unknown }
     if (typeof path !== 'string') return undefined
     const relative = path.replace(/^\.\//, '')
     return relative.startsWith('dist/') || !existsSync(join(folder, relative))
@@ -63,7 +64,7 @@ export default defineConfig({
         'package.json': {
             json: {
                 scripts: { build: 'rolldown -c' },
-                devDependencies: { rolldown: '^1.5.0' },
+                devDependencies: { rolldown: '^1.6.0' },
             },
         },
     }

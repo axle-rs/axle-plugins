@@ -1,9 +1,21 @@
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { folder } from '../../../testing.ts'
 import generate from '../generators/setup/generator.ts'
 
 describe('rolldown:setup', () => {
+    it.each(['rolldown.config', 'tsdown.config'])('stops at every %s', (config) => {
+        const manifest = readFileSync(
+            new URL('../generators/setup/generator.toml', import.meta.url),
+            'utf8',
+        )
+        for (const extension of ['ts', 'mts', 'cts', 'js', 'mjs', 'cjs']) {
+            expect(manifest).toContain(`"${config}.${extension}",`)
+        }
+    })
+
     it('writes a config for the entry and format, a build script and Rolldown', () => {
         const files = generate({
             variables: { package: 'lib', format: 'cjs', input: 'src/main.ts' },
@@ -21,12 +33,13 @@ export default defineConfig({
 `)
         expect(files['.gitignore']).toBe('dist/\n')
         expect(files['package.json']).toEqual({
-            json: { scripts: { build: 'rolldown -c' }, devDependencies: { rolldown: '^1.5.0' } },
+            json: { scripts: { build: 'rolldown -c' }, devDependencies: { rolldown: '^1.6.0' } },
         })
     })
 
     it.each([
         [{ 'package.json': '{ "main": "app.js" }', 'app.js': '' }, 'app.js'],
+        [{ 'package.json': '\uFEFF{ "main": "app.js" }', 'app.js': '' }, 'app.js'],
         [{ 'package.json': '{}', 'src/index.js': '' }, 'src/index.js'],
         [{ 'package.json': '{ "main": "dist/index.js" }', 'src/main.ts': '' }, 'src/main.ts'],
         [{ 'package.json': '{}' }, 'src/index.ts'],

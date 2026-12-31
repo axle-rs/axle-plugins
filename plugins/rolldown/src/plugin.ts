@@ -11,19 +11,17 @@ import {
     toolTask,
 } from '@axle-rs/plugin/javascript'
 
+const OUTPUT_DIR = /(?<![\w$.])output\s*:\s*\{[^{}]*?(?<![\w$.])dir\s*:/g
+const ANY_DIR = /(?<![\w$.])dir\s*:/g
+
+const count = (config: string, pattern: RegExp) => [...config.matchAll(pattern)].length
+
 const outputs = (folder: string, config: string): string[] | undefined => {
     const dir = readOption(config, 'dir')
-    const file = readOption(config, 'file')
-    if (dir === null || file === null) return undefined
-    if (dir === undefined && file === undefined) {
-        const output = outputGlob(folder, 'dist')
-        return output ? [output] : undefined
-    }
-    const found = [
-        dir === undefined ? undefined : outputGlob(folder, dir),
-        file === undefined ? undefined : outputGlob(folder, file)?.replace(/\/\*\*$/, ''),
-    ].filter((output) => output !== undefined)
-    return found.length > 0 ? found : undefined
+    if (dir === null || readOption(config, 'file') !== undefined) return undefined
+    if (count(config, ANY_DIR) !== count(config, OUTPUT_DIR)) return undefined
+    const output = outputGlob(folder, dir ?? 'dist')
+    return output ? [output] : undefined
 }
 
 export default definePlugin({

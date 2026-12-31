@@ -10,6 +10,9 @@ Released with [Axle 1.1.0](https://github.com/axle-rs/axle/releases/tag/v1.1.0).
 - **Detox:** `detox:setup` names its first test `e2e/app.e2e.cjs`, so the app's own Jest tests no longer pick it up and fail.
 - **Detox:** `detox:setup` for Android writes a `.detoxrc.cjs` that runs `gradlew.bat` on Windows and `./gradlew` elsewhere, so the build works on every system.
 - **Rolldown:** `rolldown:setup` says that a `build` script the package already had is kept, so it's clear Rolldown doesn't build yet.
+- **Rolldown:** `rolldown:setup` stops at `tsdown.config.cts` and `tsdown.config.cjs` too, and installs Rolldown 1.6.0.
+- **Rolldown:** `rolldown:setup` works in a package whose `package.json` starts with a byte order mark.
+- **Rolldown:** a build that writes to one file, or whose config has a plugin with a `dir` or `file` option, leaves its outputs for Axle to find, so source maps and other files come back from the cache too.
 - **Settings:** both plugins list their settings in `axle-plugin.toml`, so Axle 1.1 warns about a misspelled one.
 
 ## 1.0.0
