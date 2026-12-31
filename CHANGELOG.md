@@ -9,6 +9,7 @@ Released with [Axle 1.1.0](https://github.com/axle-rs/axle/releases/tag/v1.1.0).
 - **Detox:** `detox:setup` tests on Android unless you choose iOS, since iOS builds only on macOS.
 - **Detox:** `detox:setup` names its first test `e2e/app.e2e.cjs`, so the app's own Jest tests no longer pick it up and fail.
 - **Detox:** `detox:setup` for Android writes a `.detoxrc.cjs` that runs `gradlew.bat` on Windows and `./gradlew` elsewhere, so the build works on every system.
+- **Detox:** `detox:setup` names the Xcode workspace and scheme of an Expo app the way `expo prebuild` does, so `rn-app` gives `rnapp`, asks for `scheme` when the name has letters such as ø or ß that prebuild spells its own way, and quotes a scheme with spaces.
 - **Rolldown:** `rolldown:setup` says that a `build` script the package already had is kept, so it's clear Rolldown doesn't build yet.
 - **Rolldown:** `rolldown:setup` stops at `tsdown.config.cts` and `tsdown.config.cjs` too, and installs Rolldown 1.6.0.
 - **Rolldown:** `rolldown:setup` works in a package whose `package.json` starts with a byte order mark.

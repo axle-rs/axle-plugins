@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
 import type { GeneratedFiles, GeneratorInput } from '@axle-rs/plugin/generators'
 
 type Platform = 'ios' | 'android'
@@ -12,13 +15,36 @@ interface Variables {
 
 const unscoped = (name: string) => name.slice(name.lastIndexOf('/') + 1)
 
+const expoName = (folder: string): string | undefined => {
+    try {
+        const text = readFileSync(join(folder, 'app.json'), 'utf8').replace(/^\uFEFF/, '')
+        const { expo } = JSON.parse(text) as { expo?: { name?: unknown } }
+        return typeof expo?.name === 'string' ? expo.name : undefined
+    } catch {
+        return undefined
+    }
+}
+
+const sanitized = (name: string) => {
+    const kept = name
+        .replace(/[^\p{L}\p{N}]/gu, '')
+        .normalize('NFKD')
+        .replace(/\p{M}/gu, '')
+    if (/[^A-Za-z0-9]/u.test(kept)) {
+        throw new Error(
+            `expo prebuild spells the name ${name} with other letters in ios; give scheme the name of the workspace it writes there`,
+        )
+    }
+    return kept || 'app'
+}
+
 function ios(scheme: string, simulator: string, prebuild: string) {
     return {
         apps: {
             'ios.debug': {
                 type: 'ios.app',
                 binaryPath: `ios/build/Build/Products/Debug-iphonesimulator/${scheme}.app`,
-                build: `${prebuild}xcodebuild -workspace ios/${scheme}.xcworkspace -scheme ${scheme} -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build`,
+                build: `${prebuild}xcodebuild -workspace "ios/${scheme}.xcworkspace" -scheme "${scheme}" -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build`,
             },
         },
         devices: { simulator: { type: 'ios.simulator', device: { type: simulator } } },
@@ -50,13 +76,19 @@ module.exports = ${config.replace(/"build": "(.*)"/u, (_, command: string) => `"
 export default function generate({
     variables,
     projects,
+    root,
 }: GeneratorInput<Variables>): GeneratedFiles {
     const { app, platform } = variables
-    const expo = projects.find((each) => each.name === app)?.dependencies.includes('expo') ?? false
+    const project = projects.find((each) => each.name === app)
+    const expo = project?.dependencies.includes('expo') ?? false
+    const scheme = () =>
+        expo
+            ? sanitized(expoName(join(root, project?.path ?? '.')) ?? unscoped(app))
+            : unscoped(app)
     const prebuild = expo ? `expo prebuild --platform ${platform} && ` : ''
     const target =
         platform === 'ios'
-            ? ios(variables.scheme || unscoped(app), variables.simulator, prebuild)
+            ? ios(variables.scheme || scheme(), variables.simulator, prebuild)
             : android(variables.emulator, prebuild)
     const config = {
         testRunner: {

@@ -24,7 +24,7 @@ default = "android"
 
 [variables.scheme]
 prompt = "The app's Xcode scheme"
-help = "The workspace and scheme in its ios folder, such as mobile for ios/mobile.xcworkspace. Left empty, it's the app's package name without its scope."
+help = "The workspace and scheme in its ios folder, such as mobile for ios/mobile.xcworkspace. Left empty, it's the app's package name without its scope, or for an Expo app the name in its app.json with only its letters and digits, without accents, as expo prebuild writes it. Give it for a name with other letters, such as ø, ß or Cyrillic ones."
 default = ""
 advanced = true
 when = { platform = "ios" }

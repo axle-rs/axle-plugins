@@ -2,6 +2,7 @@ import { runInNewContext } from 'node:vm'
 
 import { describe, expect, it } from 'vitest'
 
+import { folder } from '../../../testing.ts'
 import generate from '../generators/setup/generator.ts'
 
 const input = (
@@ -41,16 +42,50 @@ describe('detox:setup', () => {
         const { apps, devices, configurations } = config(generate(input('ios')))
         expect(Object.keys(configurations)).toEqual(['ios.sim.debug'])
         expect(apps['ios.debug']?.build).toBe(
-            'xcodebuild -workspace ios/mobile.xcworkspace -scheme mobile -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build',
+            'xcodebuild -workspace "ios/mobile.xcworkspace" -scheme "mobile" -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build',
         )
         expect(apps['ios.debug']?.binaryPath).toBe(
             'ios/build/Build/Products/Debug-iphonesimulator/mobile.app',
         )
         expect(devices['simulator']?.device).toEqual({ type: 'iPhone 17' })
-        expect(config(generate(input('ios', [], 'Acme'))).apps['ios.debug']?.build).toContain(
-            '-scheme Acme',
+        expect(config(generate(input('ios', [], 'Acme App'))).apps['ios.debug']?.build).toContain(
+            '-workspace "ios/Acme App.xcworkspace" -scheme "Acme App" ',
         )
     })
+
+    it.each([
+        ['{ "expo": { "name": "rn-app" } }', 'rnapp'],
+        ['\uFEFF{ "expo": { "name": "Café 2" } }', 'Cafe2'],
+        ['{ "expo": { "name": "--" } }', 'app'],
+        ['{ "expo": {} }', 'mymobile'],
+        ['not JSON', 'mymobile'],
+    ])('names an Expo app the way prebuild does: %s', (json, scheme) => {
+        const given = input('ios', ['expo'])
+        const expo = {
+            ...given,
+            variables: { ...given.variables, app: '@acme/my-mobile' },
+            projects: given.projects.map((project) => ({ ...project, name: '@acme/my-mobile' })),
+            root: folder({ 'apps/mobile/app.json': json }),
+        }
+        const app = config(generate(expo)).apps['ios.debug']
+        expect(app?.build).toContain(`-workspace "ios/${scheme}.xcworkspace" -scheme "${scheme}" `)
+        expect(app?.binaryPath).toContain(`/${scheme}.app`)
+        const own = { ...expo, variables: { ...expo.variables, scheme: 'my-app' } }
+        expect(config(generate(own)).apps['ios.debug']?.build).toContain('-scheme "my-app" ')
+    })
+
+    it.each(['Smørrebrød', 'Straße', 'Łódź', 'Приложение'])(
+        'asks for the scheme of an Expo app whose name prebuild spells its own way: %s',
+        (name) => {
+            const root = folder({ 'apps/mobile/app.json': JSON.stringify({ expo: { name } }) })
+            expect(() => generate({ ...input('ios', ['expo']), root })).toThrow(
+                `expo prebuild spells the name ${name} with other letters in ios; give scheme`,
+            )
+            const given = { ...input('ios', ['expo'], 'Own'), root }
+            expect(config(generate(given)).apps['ios.debug']?.build).toContain('-scheme "Own" ')
+            expect(() => generate({ ...input('android', ['expo']), root })).not.toThrow()
+        },
+    )
 
     it('builds an Android app on the emulator it names', () => {
         const { apps, devices, configurations } = config(generate(input('android')))

@@ -48,7 +48,7 @@ axle generate detox:setup --set app=mobile --set platform=ios
 | `ios`     | `ios.sim.debug`     | `xcodebuild` from `ios/<scheme>.xcworkspace`, the app's name unless you give `scheme`    | the simulator, `iPhone 17` unless you give another |
 | `android` | `android.emu.debug` | `./gradlew assembleDebug assembleAndroidTest`, or `gradlew.bat` on Windows, in `android` | the Android emulator you name                      |
 
-For an Expo app, the build starts with `expo prebuild`, which makes the `ios` or `android` folder. Debug builds load the app's JavaScript from Metro, so start it with the app's `start` script before the tests. On Android, Detox also needs its test code in the `android` folder, which the generator can't write: follow Detox's [Android setup](https://wix.github.io/Detox/docs/introduction/project-setup).
+For an Expo app, the build starts with `expo prebuild`, which makes the `ios` or `android` folder. Prebuild names the iOS project after `expo.name` in `app.json`, keeping only its letters and digits, without accents, so the default scheme does too: `rn-app` gives `rnapp`. Prebuild spells other letters, such as ø, ß or Cyrillic ones, its own way, so for a name with them the generator stops and asks for `scheme`, the name of the `.xcworkspace` prebuild writes in `ios`. Debug builds load the app's JavaScript from Metro, so start it before the tests, with the app's `dev` or `start` script, or with `axle run dev` when the repository uses the [React Native plugin](https://axlers.dev/docs/official-plugins/react-native/). On Android, Detox also needs its test code in the `android` folder, which the generator can't write: follow Detox's [Android setup](https://wix.github.io/Detox/docs/introduction/project-setup).
 
 ## Settings
 
