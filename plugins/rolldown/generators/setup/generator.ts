@@ -9,6 +9,12 @@ interface Variables {
     input: string
 }
 
+const CJS = `{
+        dir: 'dist',
+        format: 'cjs',
+        entryFileNames: '[name].cjs',
+        chunkFileNames: '[name].cjs',
+    }`
 const DEFAULT = 'src/index.ts'
 
 const ENTRIES = [
@@ -23,6 +29,9 @@ const ENTRIES = [
     'app.ts',
     'app.js',
 ]
+
+const quoted = (text: string) =>
+    text.includes("'") ? JSON.stringify(text) : `'${text.replaceAll('\\', '\\\\')}'`
 
 const main = (folder: string): string | undefined => {
     const manifest = join(folder, 'package.json')
@@ -52,12 +61,16 @@ export default function generate({
         variables.input === DEFAULT && project !== undefined
             ? entry(join(root, project.path))
             : variables.input
+    const output =
+        format === 'cjs' && project?.type === 'module'
+            ? CJS
+            : `{ dir: 'dist', format: '${format}' }`
     return {
         'rolldown.config.ts': `import { defineConfig } from 'rolldown'
 
 export default defineConfig({
-    input: '${input}',
-    output: { dir: 'dist', format: '${format}' },
+    input: ${quoted(input)},
+    output: ${output},
 })
 `,
         '.gitignore': 'dist/\n',

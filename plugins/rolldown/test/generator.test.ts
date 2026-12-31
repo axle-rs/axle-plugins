@@ -16,26 +16,40 @@ describe('rolldown:setup', () => {
         }
     })
 
-    it('writes a config for the entry and format, a build script and Rolldown', () => {
-        const files = generate({
-            variables: { package: 'lib', format: 'cjs', input: 'src/main.ts' },
-            projects: [{ name: 'lib', path: 'packages/lib', dependencies: [], type: 'module' }],
-            root: '/repository',
-            packageManager: 'npm',
-            axleVersion: '1.0.0',
-        })
-        expect(files['rolldown.config.ts']).toBe(`import { defineConfig } from 'rolldown'
+    it.each([
+        ['esm', 'module', "{ dir: 'dist', format: 'esm' }"],
+        ['cjs', 'commonjs', "{ dir: 'dist', format: 'cjs' }"],
+        [
+            'cjs',
+            'module',
+            "{\n        dir: 'dist',\n        format: 'cjs',\n        entryFileNames: '[name].cjs',\n        chunkFileNames: '[name].cjs',\n    }",
+        ],
+    ] as const)(
+        'writes a config, a script and Rolldown for %s in a %s package',
+        (format, type, output) => {
+            const files = generate({
+                variables: { package: 'lib', format, input: 'src/main.ts' },
+                projects: [{ name: 'lib', path: 'packages/lib', dependencies: [], type }],
+                root: '/repository',
+                packageManager: 'npm',
+                axleVersion: '1.0.0',
+            })
+            expect(files['rolldown.config.ts']).toBe(`import { defineConfig } from 'rolldown'
 
 export default defineConfig({
     input: 'src/main.ts',
-    output: { dir: 'dist', format: 'cjs' },
+    output: ${output},
 })
 `)
-        expect(files['.gitignore']).toBe('dist/\n')
-        expect(files['package.json']).toEqual({
-            json: { scripts: { build: 'rolldown -c' }, devDependencies: { rolldown: '^1.6.0' } },
-        })
-    })
+            expect(files['.gitignore']).toBe('dist/\n')
+            expect(files['package.json']).toEqual({
+                json: {
+                    scripts: { build: 'rolldown -c' },
+                    devDependencies: { rolldown: '^1.6.0' },
+                },
+            })
+        },
+    )
 
     it.each([
         [{ 'package.json': '{ "main": "app.js" }', 'app.js': '' }, 'app.js'],

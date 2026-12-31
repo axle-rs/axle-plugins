@@ -25,6 +25,7 @@ choices = "packages"
 [variables.format]
 prompt = "The format it builds"
 choices = ["esm", "cjs"]
+help = "CommonJS in a package with \"type\": \"module\" is built as .cjs files, so Node.js reads it as CommonJS; point main or exports in its package.json at them, such as dist/index.cjs."
 titles = { esm = "ES modules", cjs = "CommonJS" }
 default = "esm"
 
