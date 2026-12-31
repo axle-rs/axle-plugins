@@ -49,6 +49,13 @@ describe('the Rolldown plugin', () => {
         ],
         ["export default [{ output: { dir: 'esm' } }, { output: { dir: 'cjs' } }]", undefined],
         ['export default { output: { dir: here } }', undefined],
+        ["const dir = 'build'\nexport default { output: { dir } }", undefined],
+        ["const file = 'out/index.js'\nexport default { output: { file } }", undefined],
+        ["const output = { dir: 'build' }\nexport default { output }", undefined],
+        ['export default { ...shared }', undefined],
+        ["export default { output: { dir: 'lib', ...shared } }", undefined],
+        ["export default [{ output: { dir: 'lib' } }, { output: { format: 'cjs' } }]", undefined],
+        ["export default [{ output: { dir: 'lib' } }, { output: { dir: 'lib' } }]", ['lib/**']],
     ])('reads the outputs from %s', async (config, outputs) => {
         const [build] = await tasks({ 'packages/web/rolldown.config.mjs': config })
         expect(build?.settings?.outputs).toEqual(outputs)

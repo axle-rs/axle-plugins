@@ -14,6 +14,7 @@ Released with [Axle 1.1.0](https://github.com/axle-rs/axle/releases/tag/v1.1.0).
 - **Rolldown:** `rolldown:setup` stops at `tsdown.config.cts` and `tsdown.config.cjs` too, and installs Rolldown 1.6.0.
 - **Rolldown:** `rolldown:setup` works in a package whose `package.json` starts with a byte order mark.
 - **Rolldown:** `rolldown:setup` with `format=cjs` writes `.cjs` files in a package with `"type": "module"`, so Node reads them as CommonJS.
+- **Rolldown:** a build that writes to one file, or whose config has a plugin with a `dir` or `file` option, leaves its outputs for Axle to find, so source maps and other files come back from the cache too. So does a config that writes `dir` or `file` in shorthand, or takes options from elsewhere, as with `...shared`.
 - **Settings:** both plugins list their settings in `axle-plugin.toml`, so Axle 1.1 warns about a misspelled one.
 
 ## 1.0.0

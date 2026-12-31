@@ -26,7 +26,7 @@ A package or project with a `rolldown.config.ts`, `.mts`, `.cts`, `.js`, `.mjs` 
 
 The command runs through the repository's package manager, such as `pnpm exec rolldown --config`, so it uses the version the package installs.
 
-The outputs are read from the config without running it: `output.dir`, or `dist` for a config that sets neither `dir` nor `file`. When the config sets `file`, since source maps and other files can land beside it, sets `dir` to something other than a plain string or to different values in different outputs, or a plugin in it has a `dir` or `file` option of its own, the plugin leaves `outputs` out and Axle [finds the outputs](https://axlers.dev/docs/reference/cache/#outputs) the build writes itself.
+The outputs are read from the config without running it: `output.dir`, or `dist` for a config that sets neither `dir` nor `file`. When the config sets `file`, since source maps and other files can land beside it, sets `dir` to something other than a plain string or to different values in different outputs, takes options from elsewhere, as with `...shared`, or a plugin in it has a `dir` or `file` option of its own, the plugin leaves `outputs` out and Axle [finds the outputs](https://axlers.dev/docs/reference/cache/#outputs) the build writes itself.
 
 ## Scripts the repository already has
 
