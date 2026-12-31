@@ -22,11 +22,15 @@ Plugins for [Axle](https://axlers.dev) that cover tools outside the [official pl
 axle add detox
 ```
 
-## Develop
+## Running it locally
 
 The plugins are TypeScript, written with [`@axle-rs/plugin`](https://www.npmjs.com/package/@axle-rs/plugin). This repository is a pnpm workspace that runs its own tasks with Axle:
 
+You need Node.js 26 or newer and pnpm.
+
 ```sh
+git clone https://github.com/axle-rs/axle-plugins
+cd axle-plugins
 pnpm install
 pnpm build
 pnpm test
@@ -49,6 +53,8 @@ To try a plugin in a repository of your own, build it, then run there:
 axle add <path to plugins/detox>
 axle list
 ```
+
+To try it with an Axle you built yourself, run `cargo build --release --package axle-cli` in a checkout of [Axle](https://github.com/axle-rs/axle) and use its `target/release/axle` in place of `axle`.
 
 ## Adding a plugin
 
