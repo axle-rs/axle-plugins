@@ -27,9 +27,9 @@ const expoName = (folder: string): string | undefined => {
 
 const sanitized = (name: string) => {
     const kept = name
-        .replace(/[^\p{L}\p{N}]/gu, '')
+        .replaceAll(/[^\p{L}\p{N}]/gu, '')
         .normalize('NFKD')
-        .replace(/\p{M}/gu, '')
+        .replaceAll(/\p{M}/gu, '')
     if (/[^A-Za-z0-9]/u.test(kept)) {
         throw new Error(
             `expo prebuild spells the name ${name} with other letters in ios; give scheme the name of the workspace it writes there`,
