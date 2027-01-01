@@ -3,7 +3,9 @@ import { join } from 'node:path'
 
 import { definePlugin, type TaskSettings } from '@axle-rs/plugin'
 import {
+    after,
     findConfig,
+    flagSetting,
     PACKAGE_FILES,
     packageJson,
     taskName,
@@ -23,13 +25,10 @@ export default definePlugin({
     tasks: (projects, { root, settings }) => {
         const build = taskName(settings, 'build', 'build-e2e')
         const test = taskName(settings, 'test', 'e2e')
-        const cache = settings['cache'] ?? false
-        if (typeof cache !== 'boolean') {
-            throw new TypeError(
-                `the setting cache has to be true or false, not ${JSON.stringify(cache)}`,
-            )
+        const shared: TaskSettings = {
+            cache: flagSetting(settings, 'cache', false),
+            env: ['DETOX_*'],
         }
-        const shared: TaskSettings = { cache, env: ['DETOX_*'] }
         return projects.flatMap((project) =>
             configured(root, project.folder)
                 ? [
@@ -41,11 +40,7 @@ export default definePlugin({
                       ...toolTask(root, project, {
                           name: test,
                           command: 'detox test',
-                          settings: {
-                              ...shared,
-                              outputs: ['artifacts/**'],
-                              ...(build ? { dependsOn: [build] } : {}),
-                          },
+                          settings: after({ ...shared, outputs: ['artifacts/**'] }, build),
                       }),
                   ]
                 : [],
