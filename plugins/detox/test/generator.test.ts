@@ -57,8 +57,8 @@ describe('detox:setup', () => {
         ['{ "expo": { "name": "rn-app" } }', 'rnapp'],
         ['\uFEFF{ "expo": { "name": "Café 2" } }', 'Cafe2'],
         ['{ "expo": { "name": "--" } }', 'app'],
-        ['{ "expo": {} }', 'mymobile'],
-        ['not JSON', 'mymobile'],
+        ['{ "expo": {} }', 'acmemymobile'],
+        ['not JSON', 'acmemymobile'],
     ])('names an Expo app the way prebuild does: %s', (json, scheme) => {
         const given = input('ios', ['expo'])
         const expo = {

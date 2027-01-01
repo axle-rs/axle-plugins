@@ -82,9 +82,7 @@ export default function generate({
     const project = projects.find((each) => each.name === app)
     const expo = project?.dependencies.includes('expo') ?? false
     const scheme = () =>
-        expo
-            ? sanitized(expoName(join(root, project?.path ?? '.')) ?? unscoped(app))
-            : unscoped(app)
+        expo ? sanitized(expoName(join(root, project?.path ?? '.')) ?? app) : unscoped(app)
     const prebuild = expo ? `expo prebuild --platform ${platform} && ` : ''
     const target =
         platform === 'ios'
