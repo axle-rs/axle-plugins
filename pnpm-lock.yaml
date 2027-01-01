@@ -183,9 +183,6 @@ settings:
 
 catalogs:
   default:
-    '@axle-rs/plugin':
-      specifier: 1.0.0
-      version: 1.0.0
     '@types/node':
       specifier: 26.6.12
       version: 26.6.12
@@ -199,13 +196,13 @@ catalogs:
       specifier: 5.1.2
       version: 5.1.2
 
+overrides:
+  '@axle-rs/plugin': link:../axle/npm/plugin
+
 importers:
 
   .:
     devDependencies:
-      '@axle-rs/axle':
-        specifier: 1.0.0
-        version: 1.0.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -228,8 +225,8 @@ importers:
   plugins/detox:
     devDependencies:
       '@axle-rs/plugin':
-        specifier: 'catalog:'
-        version: 1.0.0
+        specifier: link:../../../axle/npm/plugin
+        version: link:../../../axle/npm/plugin
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -246,8 +243,8 @@ importers:
   plugins/rolldown:
     devDependencies:
       '@axle-rs/plugin':
-        specifier: 'catalog:'
-        version: 1.0.0
+        specifier: link:../../../axle/npm/plugin
+        version: link:../../../axle/npm/plugin
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -274,47 +271,6 @@ importers:
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2))
 
 packages:
-
-  '@axle-rs/axle-darwin-arm64@1.0.0':
-    resolution: {integrity: sha512-+HYx4pbibZ40PWJscwoPdLGk94D+OxVNJywmuPzx4RbPQ+hez/qOfvKoSfK05B0suo+fV18xtUERKLq6lVxEuw==}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@axle-rs/axle-darwin-x64@1.0.0':
-    resolution: {integrity: sha512-bMileMWNs2uuBVbQ6ABFR0XyPwRMMlaHAWchVWJuevjxDWBxJwkxN6iOGtRA1r2B2Fl67a06IB39/lrSZ+Uqcg==}
-    cpu: [x64]
-    os: [darwin]
-
-  '@axle-rs/axle-linux-arm64@1.0.0':
-    resolution: {integrity: sha512-GwEmqLuVDydp1PCyjiUYephgOpq2Gvk98ERQ22Fec2Ai/fVQPN5cDaAkABn+f2T8g/ZOAwgmQgM0uV+Zk+zC2Q==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@axle-rs/axle-linux-x64@1.0.0':
-    resolution: {integrity: sha512-25aqRCensCAS92K69mOEIRNdECUIUjRdxjxykaeRNMFzPPfR3BDQuV4RaaF9gaY7DMj1k6LoZRj6ganuuGBL6g==}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@axle-rs/axle-win32-arm64@1.0.0':
-    resolution: {integrity: sha512-pedLWDZb7gygpYZuhEdQQsj66mL4lfoH6x/7JJ9880R8nKF/daZggX2NQPOdj39RFLwScWaKScJdPfOWUUvbvA==}
-    cpu: [arm64]
-    os: [win32]
-
-  '@axle-rs/axle-win32-x64@1.0.0':
-    resolution: {integrity: sha512-YxOwSGIGJBevdcKv0yqzREbOmJWtW6GR+/gU+IBETRB0d2qN+wB9stdo7/1cxecPYqM6Snu8sYSvKaPddnUj4A==}
-    cpu: [x64]
-    os: [win32]
-
-  '@axle-rs/axle@1.0.0':
-    resolution: {integrity: sha512-1vCt5MKktCkpRiDPlpmK/VdXLEAuZ3Vd4KEFJMqgqy4Suod5b1JmVv+nhRCwM+xvasSS4moxGLflQrS1BHZhnw==}
-    engines: {node: '>=22'}
-    hasBin: true
-
-  '@axle-rs/plugin@1.0.0':
-    resolution: {integrity: sha512-1P3KPuGdgeWSgxd141NOl6Uk4VekW4v0TfuS6BwRyFC4KID6uCuDMkKRMjfr3LxZd3fh4pvNdp6Dhi1N1UKrKQ==}
-    engines: {node: '>=22'}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1318,35 +1274,6 @@ packages:
     hasBin: true
 
 snapshots:
-
-  '@axle-rs/axle-darwin-arm64@1.0.0':
-    optional: true
-
-  '@axle-rs/axle-darwin-x64@1.0.0':
-    optional: true
-
-  '@axle-rs/axle-linux-arm64@1.0.0':
-    optional: true
-
-  '@axle-rs/axle-linux-x64@1.0.0':
-    optional: true
-
-  '@axle-rs/axle-win32-arm64@1.0.0':
-    optional: true
-
-  '@axle-rs/axle-win32-x64@1.0.0':
-    optional: true
-
-  '@axle-rs/axle@1.0.0':
-    optionalDependencies:
-      '@axle-rs/axle-darwin-arm64': 1.0.0
-      '@axle-rs/axle-darwin-x64': 1.0.0
-      '@axle-rs/axle-linux-arm64': 1.0.0
-      '@axle-rs/axle-linux-x64': 1.0.0
-      '@axle-rs/axle-win32-arm64': 1.0.0
-      '@axle-rs/axle-win32-x64': 1.0.0
-
-  '@axle-rs/plugin@1.0.0': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

@@ -8,10 +8,11 @@ catalog:
     typescript: 7.1.2
     vitest: 5.1.2
 minimumReleaseAgeExclude:
-    - '@axle-rs/*'
     - oxfmt
     - oxlint
     - '@oxfmt/*'
     - '@oxlint/*'
+overrides:
+    '@axle-rs/plugin': link:../axle/npm/plugin
 allowBuilds:
     esbuild: true

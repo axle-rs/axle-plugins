@@ -26,11 +26,21 @@ axle add detox
 
 The plugins are TypeScript, written with [`@axle-rs/plugin`](https://www.npmjs.com/package/@axle-rs/plugin). This repository is a pnpm workspace that runs its own tasks with Axle.
 
-You need Node.js 26 or newer and pnpm:
+The plugins are built and tested with the Axle in a checkout beside this one, never with a published version, so they always match its newest code. You need Node.js 26 or newer, pnpm and Rust; on Windows, Rust also needs the Visual Studio C++ Build Tools. Clone both and build Axle and the plugin kit:
 
 ```sh
+git clone https://github.com/axle-rs/axle
 git clone https://github.com/axle-rs/axle-plugins
-cd axle-plugins
+cd axle
+cargo build --release --package axle-cli
+pnpm install
+pnpm --filter @axle-rs/plugin build
+```
+
+Then, in this repository:
+
+```sh
+cd ../axle-plugins
 pnpm install
 pnpm build
 pnpm test
@@ -45,16 +55,16 @@ pnpm check
 | `pnpm check`  | checks the versions and formatting, lints with type information and type-checks; any warning fails |
 | `pnpm format` | formats everything                                                                                 |
 
-Each plugin has two kinds of tests. `plugin.test.ts` answers Axle's questions in memory with sample repositories, through the kit's `start`. `axle.test.ts` runs the real `axle` from `@axle-rs/axle` on a repository that lists the built plugin, with a stand-in for the tool, and checks the tasks run and come back from the cache as they should. To test against an `axle` you built yourself, set `AXLE_BINARY` to its path.
+After pulling or changing Axle, build it and the kit again. Results cached with the old ones aren't used again.
 
-To try a plugin in a repository of your own, build it, then run there:
+Each plugin has two kinds of tests. `plugin.test.ts` answers Axle's questions in memory with sample repositories, through the kit's `start`. `axle.test.ts` runs the `axle` you built on a repository that lists the built plugin, with a stand-in for the tool, and checks the tasks run and come back from the cache as they should.
+
+To try a plugin in a repository of your own, build it, then run there, with `axle` standing for the `target/release/axle` you built:
 
 ```sh
 axle add <path to plugins/detox>
 axle list
 ```
-
-To try it with an Axle you built yourself, run `cargo build --release --package axle-cli` in a checkout of [Axle](https://github.com/axle-rs/axle) and use its `target/release/axle` in place of `axle`.
 
 ## Adding a plugin
 
@@ -64,9 +74,9 @@ To try it with an Axle you built yourself, run `cargo build --release --package 
 
 ## Releasing
 
-Every plugin has the same version as Axle, and is released with each version of Axle. The plugins install exactly that `@axle-rs/axle` and `@axle-rs/plugin`, and `pnpm check` fails when a plugin's version, the version in its README or a dependency differs, or when `CHANGELOG.md` has no section for it.
+Every plugin has the same version as Axle, and is released with each version of Axle. `pnpm check` fails when a plugin's version, the version in its README or the plugin kit's in `pnpm-workspace.yaml` differs from the checkout of Axle, or when `CHANGELOG.md` has no section for it.
 
-When Axle releases a new version, move everything to it, then commit and tag:
+When Axle releases a new version, check out its tag in `../axle` and build it again. Then move everything to it, commit and tag:
 
 ```sh
 node scripts/version.ts set 1.0.0
@@ -78,7 +88,7 @@ git tag -a v1.0.0 -m v1.0.0
 git push --follow-tags
 ```
 
-`set` writes the version into each plugin's `package.json` and README and into both dependencies, and adds a `CHANGELOG.md` section that points to Axle's release; add what changed in the plugins to it. Pushing the tag runs the release workflow, which tests the plugins and runs `axle release publish`: it publishes each plugin to npm with provenance and creates the GitHub release, with the version's section of `CHANGELOG.md` as its notes. Its job runs in the `release` environment, whose `NPM_TOKEN` secret can publish the `@axle-rs` packages. The workflow can also be run by hand on a tag, to publish what an earlier run couldn't.
+`set` writes the version into each plugin's `package.json` and README and into `pnpm-workspace.yaml`, and adds a `CHANGELOG.md` section that points to Axle's release; add what changed in the plugins to it. Pushing the tag runs the release workflow, which builds Axle from the same tag, tests the plugins and runs `axle release publish`: it publishes each plugin to npm with provenance and creates the GitHub release, with the version's section of `CHANGELOG.md` as its notes. Its job runs in the `release` environment, whose `NPM_TOKEN` secret can publish the `@axle-rs` packages. The workflow can also be run by hand on a tag, to publish what an earlier run couldn't.
 
 ## Contributing
 

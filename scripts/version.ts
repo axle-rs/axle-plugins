@@ -1,13 +1,14 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { CHECKOUT } from './axle.ts'
+
 const KIT = /^(\s*'@axle-rs\/plugin':\s*)(\S+)\s*$/m
 const SOURCE = /(npm:@axle-rs\/plugin-[a-z0-9-]+@)(\d+\.\d+\.\d+\S*?)(")/g
 const VERSION = /^\d+\.\d+\.\d+$/
 
 interface Manifest {
     version?: string
-    devDependencies?: Record<string, string>
 }
 
 type Found = [where: string, version: string | undefined]
@@ -25,10 +26,13 @@ const files = (root: string) => {
     return { read, write, json, plugins }
 }
 
-export function found(root: string): Found[] {
+const axleVersion = (checkout: string) =>
+    (JSON.parse(readFileSync(join(checkout, 'npm/axle/package.json'), 'utf8')) as Manifest).version
+
+export function found(root: string, checkout = CHECKOUT): Found[] {
     const { read, json, plugins } = files(root)
     const versions: Found[] = [
-        ['@axle-rs/axle in package.json', json('package.json').devDependencies?.['@axle-rs/axle']],
+        ['the checkout of Axle', axleVersion(checkout)],
         ['@axle-rs/plugin in pnpm-workspace.yaml', KIT.exec(read('pnpm-workspace.yaml'))?.[2]],
     ]
     for (const plugin of plugins) {
@@ -40,8 +44,8 @@ export function found(root: string): Found[] {
     return versions
 }
 
-export function differences(root: string): Found[] {
-    const versions = found(root)
+export function differences(root: string, checkout = CHECKOUT): Found[] {
+    const versions = found(root, checkout)
     const axle = versions[0]?.[1]
     const wrong = versions.filter(([, version]) => version !== axle)
     if (!VERSION.test(axle ?? '') && versions[0]) wrong.unshift(versions[0])
@@ -58,9 +62,6 @@ export function set(root: string, version: string): void {
         edit(manifest)
         write(name, `${JSON.stringify(manifest, null, 4)}\n`)
     }
-    change('package.json', (manifest) => {
-        manifest.devDependencies = { ...manifest.devDependencies, '@axle-rs/axle': version }
-    })
     write('pnpm-workspace.yaml', read('pnpm-workspace.yaml').replace(KIT, `$1${version}`))
     for (const plugin of plugins) {
         change(`${plugin}/package.json`, (manifest) => {

@@ -4,13 +4,12 @@
     "type": "module",
     "scripts": {
         "clean": "git -c core.longpaths=true clean -fdX -- node_modules .axle plugins scripts",
-        "build": "axle run build",
-        "test": "axle run test",
-        "check": "node scripts/version.ts check && oxfmt --check && oxlint --type-aware --deny-warnings && axle run typecheck",
+        "build": "node scripts/axle.ts run build",
+        "test": "node scripts/axle.ts run test",
+        "check": "node scripts/version.ts check && oxfmt --check && oxlint --type-aware --deny-warnings && node scripts/axle.ts run typecheck",
         "format": "oxfmt"
     },
     "devDependencies": {
-        "@axle-rs/axle": "1.0.0",
         "@types/node": "catalog:",
         "oxfmt": "0.85.0",
         "oxlint": "1.100.0",

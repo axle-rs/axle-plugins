@@ -16,7 +16,7 @@ jobs:
     publish:
         name: npm and GitHub release
         runs-on: ubuntu-latest
-        timeout-minutes: 20
+        timeout-minutes: 40
         environment: release
         permissions:
             contents: write
@@ -24,20 +24,46 @@ jobs:
         env:
             NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
             PNPM_CONFIG_PROVENANCE: true
+        defaults:
+            run:
+                working-directory: axle-plugins
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
+                  path: axle-plugins
                   fetch-depth: 0
                   fetch-tags: true
                   persist-credentials: false
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: axle-rs/axle
+                  ref: ${{ github.ref_name }}
+                  path: axle
+                  persist-credentials: false
             - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+              with:
+                  package_json_file: axle-plugins/package.json
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
-                  node-version-file: .node-version
+                  node-version-file: axle-plugins/.node-version
                   registry-url: https://registry.npmjs.org
                   cache: pnpm
+                  cache-dependency-path: |
+                      axle/pnpm-lock.yaml
+                      axle-plugins/pnpm-lock.yaml
+            - run: rustup show
+              working-directory: axle
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+              with:
+                  workspaces: axle
+            - run: cargo build --release --locked --package axle-cli
+              working-directory: axle
+            - run: pnpm install --frozen-lockfile
+              working-directory: axle
+            - run: pnpm --filter @axle-rs/plugin build
+              working-directory: axle
             - run: pnpm install --frozen-lockfile
             - run: pnpm test
-            - run: pnpm exec axle release publish
+            - run: node scripts/axle.ts release publish
               env:
                   GITHUB_TOKEN: ${{ github.token }}

@@ -1,12 +1,11 @@
 import { execSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 
 import { onTestFinished } from 'vitest'
 
-const launcher = createRequire(import.meta.url).resolve('@axle-rs/axle/bin/axle.js')
+import { binary } from './scripts/axle.ts'
 
 export type Files = Record<string, string>
 
@@ -68,11 +67,9 @@ export function repository(files: Files): string {
 
 export function axle(root: string, args: string[]): Ran {
     const kept = Object.fromEntries(
-        Object.entries(process.env).filter(
-            ([name]) => !name.startsWith('AXLE_') || name === 'AXLE_BINARY',
-        ),
+        Object.entries(process.env).filter(([name]) => !name.startsWith('AXLE_')),
     )
-    return spawnSync(process.execPath, [launcher, ...args], {
+    return spawnSync(binary(), args, {
         cwd: root,
         encoding: 'utf8',
         env: { ...kept, AXLE_CACHE: 'local:rw', AXLE_CACHE_DIR: join(root, '.axle/cache') },

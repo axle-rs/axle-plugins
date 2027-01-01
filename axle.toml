@@ -1,7 +1,6 @@
-#:schema ./node_modules/@axle-rs/axle/axle.schema.json
+#:schema ../axle/npm/axle/axle.schema.json
 
-[tasks.test]
-env = ["AXLE_BINARY"]
+globalEnv = ["CHECKOUT"]
 
 [release]
 mode = "fixed"
