@@ -3,14 +3,11 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "clean": "git clean -fdX -- node_modules .axle plugins scripts",
+        "clean": "git -c core.longpaths=true clean -fdX -- node_modules .axle plugins scripts",
         "build": "axle run build",
         "test": "axle run test",
-        "typecheck": "axle run typecheck",
-        "check": "node scripts/version.ts check && pnpm format:check && pnpm lint && pnpm typecheck",
-        "format": "oxfmt",
-        "format:check": "oxfmt --check",
-        "lint": "oxlint --type-aware --deny-warnings"
+        "check": "node scripts/version.ts check && oxfmt --check && oxlint --type-aware --deny-warnings && axle run typecheck",
+        "format": "oxfmt"
     },
     "devDependencies": {
         "@axle-rs/axle": "1.0.0",
