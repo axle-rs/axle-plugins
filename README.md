@@ -44,6 +44,7 @@ pnpm check
 | `pnpm typecheck` | type-checks every plugin                                                                           |
 | `pnpm check`     | checks the versions and formatting, lints with type information and type-checks; any warning fails |
 | `pnpm format`    | formats everything                                                                                 |
+| `pnpm clean`     | deletes the installed packages, build output and caches, leaving only source code                  |
 
 Each plugin has two kinds of tests. `plugin.test.ts` answers Axle's questions in memory with sample repositories, through the kit's `start`. `axle.test.ts` runs the real `axle` from `@axle-rs/axle` on a repository that lists the built plugin, with a stand-in for the tool, and checks the tasks run and come back from the cache as they should. To test against an `axle` you built yourself, set `AXLE_BINARY` to its path.
 

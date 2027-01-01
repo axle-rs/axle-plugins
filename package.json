@@ -3,6 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "clean": "git clean -fdX -- node_modules .axle plugins scripts",
         "build": "axle run build",
         "test": "axle run test",
         "typecheck": "axle run typecheck",
